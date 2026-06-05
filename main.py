@@ -1,5 +1,6 @@
 import os
 import argparse
+from prompts import system_prompt
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
@@ -25,7 +26,9 @@ messages: list[types.Content] = [
 ]
 
 response = client.models.generate_content(
-    model='gemini-2.5-flash', contents =  messages
+    model='gemini-2.5-flash',
+    contents =  messages,
+    config=types.GenerateContentConfig(system_instruction=system_prompt)
 )
 
 if response.usage_metadata is not None:
