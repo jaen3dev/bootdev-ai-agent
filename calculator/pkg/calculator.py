@@ -18,7 +18,7 @@ class Calculator:
             "/": 2,
         }
 
-    def evaluate(self, expression: str) -> float | None:
+    def evaluate(self, expression: str) -> float | None: 
         if not expression or expression.isspace():
             return None
         tokens = expression.strip().split()
